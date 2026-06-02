@@ -109,8 +109,8 @@ int wasserstand();
 void ultraschalltest();
 
 //Temperaturbereiche
-int minRLF = 50;
-int targetRLF = 70;
+int minRLF = 65;
+int targetRLF = 80;
 int maxRLF = 95;
 int minTemp = 20;
 int maxTemp = 28;
@@ -446,7 +446,7 @@ void befeuchter(float hum, int wasserstandwert){
       //Buffer sorgt dafür das nicht direkt bei 1% über min. abgeschaltet wird.
 
 
-  } else if (luftfeuchtigkeit >= targetRLF+20){
+  } else if (luftfeuchtigkeit >= targetRLF+10){
       Serial.println("else if: rlf über target, befeuchterbuffer = 1; befeuchter wird ausgeschaltet");
 
       RELAY_Status = digitalRead(RELAY_PIN);
